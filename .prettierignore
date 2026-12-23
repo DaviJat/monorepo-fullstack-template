@@ -1,0 +1,11 @@
+out
+dist
+build
+.turbo
+
+pnpm-lock.yaml
+node_modules
+
+LICENSE.md
+
+.vscode

@@ -1,0 +1,10 @@
+appId: com.monorepo.desktop
+productName: Monorepo Desktop
+directories:
+  output: dist
+files:
+  - out/**/*
+  - package.json
+win:
+  target:
+    - nsis

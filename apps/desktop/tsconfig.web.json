@@ -1,0 +1,12 @@
+{
+  "extends": [
+    "@monorepo/config/tsconfig.base.json",
+    "@electron-toolkit/tsconfig/tsconfig.web.json"
+  ],
+  "compilerOptions": {
+    "composite": true,
+    "types": ["vite/client"],
+    "lib": ["ESNext", "DOM", "DOM.Iterable"]
+  },
+  "include": ["src/renderer/src/**/*", "src/renderer/src/**/*.vue", "src/preload/*.d.ts"]
+}

@@ -1,0 +1,10 @@
+@import 'tailwindcss';
+@import '@monorepo/ui/style.css';
+@source "../../../../../../packages/ui/src/**/*.vue";
+
+@layer base {
+  :root {
+    background-color: var(--color-ui-bg);
+    color: white;
+  }
+}

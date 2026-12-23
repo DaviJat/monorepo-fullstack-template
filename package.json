@@ -1,0 +1,40 @@
+{
+  "name": "monorepo-template",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "preview": "turbo preview",
+    "desktop:build": "pnpm --filter @monorepo/desktop run build:win",
+    "lint": "turbo lint",
+    "lint:fix": "turbo lint:fix",
+    "typecheck": "turbo typecheck",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.1",
+    "eslint": "^9.20.0",
+    "@types/node": "^24.12.2",
+    "globals": "^17.5.0",
+    "prettier": "^3.5.0",
+    "tailwindcss": "^4.2.1",
+    "turbo": "^2.8.16",
+    "typescript": "^5.9.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "esbuild",
+      "sharp",
+      "@nestjs/core",
+      "electron-winstaller",
+      "unrs-resolver"
+    ]
+  }
+}

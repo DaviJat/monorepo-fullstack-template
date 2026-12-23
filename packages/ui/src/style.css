@@ -1,0 +1,86 @@
+/* packages/ui/src/style.css */
+@import 'tailwindcss';
+
+@theme {
+  --color-brand-50: #f0fdf4;
+  --color-brand-100: #dcfce7;
+  --color-brand-500: #22c55e;
+  --color-brand-600: #16a34a;
+  --color-brand-700: #15803d;
+
+  --color-ui-bg: #121212;
+  --color-ui-surface: #1e1e1e;
+  --color-ui-border: rgba(255, 255, 255, 0.1);
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --radius-ui-sm: 0.375rem;
+  --radius-ui-md: 0.75rem;
+  --radius-ui-lg: 1rem;
+
+  --shadow-ui-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-ui-border);
+  }
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-ui-bg);
+    color: white;
+  }
+}
+
+@utility btn-ui {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  font-weight: 500;
+  transition-property: all;
+  border-radius: var(--radius-ui-md);
+  cursor: pointer;
+
+  &:active {
+    scale: 0.95;
+  }
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+@layer components {
+  .btn-ui-primary {
+    @apply btn-ui bg-(--color-brand-500) text-white hover:bg-(--color-brand-600);
+  }
+
+  .btn-ui-outline {
+    @apply btn-ui border border-(--color-ui-border) text-white hover:bg-white/5;
+  }
+
+  .card-ui {
+    @apply p-6 border border-(--color-ui-border) bg-(--color-ui-surface)/50;
+    @apply rounded-(--radius-ui-lg) backdrop-blur-md shadow-(--shadow-ui-glass);
+  }
+
+  .input-ui {
+    @apply w-full px-4 py-2 bg-white/5 border border-(--color-ui-border) outline-none;
+    @apply rounded-(--radius-ui-sm) transition-colors focus:border-(--color-brand-500);
+    color: white;
+  }
+}
+
+@layer utilities {
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+  .no-drag-region {
+    -webkit-app-region: no-drag;
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@monorepo/web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -p tsconfig.app.json && vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --cache",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@monorepo/core": "workspace:*",
+    "@monorepo/ui": "workspace:*",
+    "vue": "^3.5.25",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@monorepo/config": "workspace:*",
+    "@types/node": "^22.13.0",
+    "@vitejs/plugin-vue": "^6.0.2",
+    "vite": "^7.3.1",
+    "vue-tsc": "^3.2.5"
+  }
+}
