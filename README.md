@@ -116,7 +116,3 @@ The clients use **Tailwind CSS v4** with a centralized approach:
   ```css
   @source "../../../../packages/ui/src/**/*.vue";
   ```
-
-## 📄 License
-
-[MIT](LICENSE)
