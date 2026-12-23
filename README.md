@@ -1,118 +1,120 @@
-# 🏗️ Modern Fullstack Monorepo Template
+# 🏗️ Template de Monorepo Full Stack
 
-A starting point for products that need Web, PWA and Desktop clients backed by a single API, with shared components, types and business logic.
+**Português** | [English](README.en.md)
 
-This repository is a **Fullstack Monorepo** managed by [pnpm workspaces](https://pnpm.io/workspaces) and orchestrated by [Turborepo 2.x](https://turbo.build/). It follows a "Shared Core" architecture to keep every distribution target consistent.
+Ponto de partida para produtos que precisam de clientes Web, PWA e Desktop com uma única API, compartilhando componentes, tipos e lógica de negócio.
 
-## 🚀 Tech Stack (2026 Stable)
+Este repositório é um **monorepo full stack** gerenciado por [pnpm workspaces](https://pnpm.io/workspaces) e orquestrado pelo [Turborepo 2.x](https://turbo.build/). A arquitetura de núcleo compartilhado ("Shared Core") mantém a consistência entre todas as aplicações.
 
-- **Frontend Framework:** [Vue.js 3.5+](https://vuejs.org/) (Reactive Props Destructuring + Composition API)
-- **Backend Framework:** [NestJS 11+](https://nestjs.com/) (Node.js v22+)
-- **Web & PWA Distribution:** [Vite 7.3+](https://vitejs.dev/) + `vite-plugin-pwa`
-- **Desktop Distribution:** [Electron 39+](https://www.electronjs.org/) via [Electron-Vite 5.0](https://electron-vite.org/)
-- **Database & ORM:** PostgreSQL with [TypeORM](https://typeorm.io/)
-- **Styling:** [Tailwind CSS v4.2+](https://tailwindcss.com/) (Lightning CSS engine)
-- **Code Quality:** ESLint 9 (Flat Config) + Prettier 3.5
-- **Type Safety:** TypeScript 5.9
-- **Orchestration:** [Turborepo 2.x](https://turbo.build/)
-- **Package Manager:** [pnpm v10.0+](https://pnpm.io/)
+## 🚀 Tecnologias (versões estáveis de 2026)
 
-## 📦 Applications
+- **Front-end:** [Vue.js 3.5+](https://vuejs.org/) (desestruturação reativa de props + Composition API)
+- **Back-end:** [NestJS 11+](https://nestjs.com/) (Node.js v22+)
+- **Web e PWA:** [Vite 7.3+](https://vitejs.dev/) + `vite-plugin-pwa`
+- **Desktop:** [Electron 39+](https://www.electronjs.org/) com [Electron-Vite 5.0](https://electron-vite.org/)
+- **Banco de dados e ORM:** PostgreSQL com [TypeORM](https://typeorm.io/)
+- **Estilos:** [Tailwind CSS v4.2+](https://tailwindcss.com/) (motor Lightning CSS)
+- **Qualidade do código:** ESLint 9 (Flat Config) + Prettier 3.5
+- **Tipagem:** TypeScript 5.9
+- **Orquestração:** [Turborepo 2.x](https://turbo.build/)
+- **Gerenciador de pacotes:** [pnpm v10.0+](https://pnpm.io/)
 
-1. **🌐 Web (`@monorepo/web`):** Browser client. Lists and creates items through the API.
-2. **📱 PWA (`@monorepo/pwa`):** Installable client with offline asset caching, ready to be extended.
-3. **💻 Desktop (`@monorepo/desktop`):** Electron client with a custom window and local system metrics.
-4. **⚙️ API Server (`@monorepo/server`):** NestJS API with validation, PostgreSQL persistence and migrations.
+## 📦 Aplicações
 
-### Example resource
+1. **🌐 Web (`@monorepo/web`):** Cliente para navegador. Lista e cria itens pela API.
+2. **📱 PWA (`@monorepo/pwa`):** Cliente instalável, com cache offline dos arquivos, pronto para ser estendido.
+3. **💻 Desktop (`@monorepo/desktop`):** Cliente Electron com janela personalizada e métricas do sistema local.
+4. **⚙️ API Server (`@monorepo/server`):** API em NestJS com validação, persistência em PostgreSQL e migrations.
 
-`items` is a small example that crosses every layer: entity, migration and endpoints in `apps/server`, shared type in `packages/core` and interface in `apps/web`. Use it as a reference, then replace it with your own domain.
+### Recurso de exemplo
 
-| Method | Route       | Description    |
+`items` é um exemplo pequeno que passa por todas as camadas: entidade, migration e endpoints em `apps/server`, tipo compartilhado em `packages/core` e interface em `apps/web`. Use como referência e depois troque pelo seu domínio.
+
+| Método | Rota        | Descrição      |
 | :----- | :---------- | :------------- |
-| `GET`  | `/`         | API status     |
-| `GET`  | `/v1/items` | List all items |
-| `POST` | `/v1/items` | Create an item |
+| `GET`  | `/`         | Status da API  |
+| `GET`  | `/v1/items` | Lista os itens |
+| `POST` | `/v1/items` | Cria um item   |
 
-> The template does not include authentication. Add it before exposing the API.
+> O template não inclui autenticação. Adicione antes de expor a API.
 
-## 📂 Project Structure & Ports
+## 📂 Estrutura do projeto e portas
 
-To ensure a seamless development experience, ports are strictly typed for each client and the server:
+Cada cliente e o servidor têm uma porta fixa em desenvolvimento:
 
 ```text
 monorepo/
 ├── apps/
-│   ├── web/               # Web Application (Port 3000)
-│   ├── pwa/               # Progressive Web App (Port 3001)
-│   ├── desktop/           # Electron Application (Port 3002)
-│   └── server/            # NestJS API (Port 3003)
+│   ├── web/               # Aplicação web (porta 3000)
+│   ├── pwa/               # Progressive Web App (porta 3001)
+│   ├── desktop/           # Aplicação Electron (porta 3002)
+│   └── server/            # API em NestJS (porta 3003)
 │
 └── packages/
-    ├── core/              # Shared business logic, UI formatters, integrations
-    ├── ui/                # Shared Vue Design System + Tailwind Components
-    └── config/            # Centralized ESLint and TypeScript base configs
+    ├── core/              # Lógica de negócio, formatadores e integrações compartilhados
+    ├── ui/                # Design system em Vue + componentes com Tailwind
+    └── config/            # Configurações de base do ESLint e do TypeScript
 ```
 
-## 🛠️ Main Scripts
+## 🛠️ Principais scripts
 
-Run these commands from the **root** of the project:
+Execute estes comandos na **raiz** do projeto:
 
-| Command                  | Description                                                             |
-| :----------------------- | :---------------------------------------------------------------------- |
-| `pnpm dev`               | Parallel development for the API, Web, PWA and Desktop.                 |
-| `pnpm build`             | Orchestrates a production-ready build for all targets.                  |
-| `pnpm preview`           | Starts a local server to preview production builds of all applications. |
-| `pnpm typecheck`         | Validates TypeScript logic across all apps and packages.                |
-| `pnpm lint`              | Audits code for style and best practice violations.                     |
-| `pnpm format`            | Enforces consistent formatting via Prettier.                            |
-| `pnpm run desktop:build` | Compiles and packages the Electron production installer.                |
+| Comando                  | Descrição                                                   |
+| :----------------------- | :---------------------------------------------------------- |
+| `pnpm dev`               | Inicia a API, Web, PWA e Desktop em desenvolvimento.        |
+| `pnpm build`             | Gera a versão de produção de todos os apps.                 |
+| `pnpm preview`           | Inicia um servidor local para ver as versões de produção.   |
+| `pnpm typecheck`         | Verifica os tipos do TypeScript em todos os apps e pacotes. |
+| `pnpm lint`              | Verifica o estilo e as boas práticas do código.             |
+| `pnpm format`            | Formata o código com o Prettier.                            |
+| `pnpm run desktop:build` | Compila e empacota o instalador do Electron.                |
 
-## ⚙️ Setup & Development
+## ⚙️ Configuração e desenvolvimento
 
-1. **Initialize Project:**
+1. **Instale o projeto:**
 
    ```bash
    pnpm install
    ```
 
-2. **Environment Configuration:**
-   Create a PostgreSQL 13+ database, then copy `.env.example` to `.env` at the root of the project and fill in your credentials:
+2. **Configure o ambiente:**
+   Crie um banco PostgreSQL 13+, copie `.env.example` para `.env` na raiz do projeto e preencha as suas credenciais:
 
    ```bash
    createdb monorepo_db
    cp .env.example .env
    ```
 
-   Pending migrations run automatically when the API starts.
+   As migrations pendentes são executadas quando a API inicia.
 
-3. **Grant Build Permissions (PNPM 10+):**
-   PNPM 10 requires explicit authorization for the Electron binary download script. If the desktop app fails to start, run:
+3. **Autorize os scripts de build (PNPM 10+):**
+   O PNPM 10 exige autorização explícita para o script que baixa o binário do Electron. Se o app desktop não iniciar, execute:
 
    ```bash
    pnpm rebuild electron --filter @monorepo/desktop
    ```
 
-4. **Editor Setup:**
-   Install the recommended extensions defined in `.vscode/extensions.json`. The workspace is configured with **Volar** (Vue Official) and **ESLint Flat Config** for real-time feedback.
+4. **Configure o editor:**
+   Instale as extensões recomendadas em `.vscode/extensions.json`. O workspace usa **Volar** (Vue Official) e **ESLint Flat Config** para mostrar os problemas em tempo real.
 
-## 🏗️ Production Packaging
+## 🏗️ Empacotamento para produção
 
-To generate a standalone installer (e.g., `.exe`, `.dmg`):
+Para gerar um instalador (por exemplo, `.exe` ou `.dmg`):
 
 ```bash
 pnpm run desktop:build
 ```
 
-The resulting artifacts will be available in `apps/desktop/out/` and `apps/desktop/dist/`.
+Os arquivos gerados ficam em `apps/desktop/out/` e `apps/desktop/dist/`.
 
-## 🎨 Design System Strategy
+## 🎨 Design system
 
-The clients use **Tailwind CSS v4** with a centralized approach:
+Os clientes usam **Tailwind CSS v4** de forma centralizada:
 
-- **`packages/ui/src/style.css`**: Defines the shared `@theme` tokens and `@utility` classes (Design System).
-- **Consumption**: Each app imports this CSS via `@import "@monorepo/ui/style.css"`.
-- **Scanning**: The `@source` directive in the apps' CSS ensures Tailwind scans the shared Vue components for JIT class generation:
+- **`packages/ui/src/style.css`**: Define os tokens de `@theme` e as classes `@utility` compartilhadas (design system).
+- **Uso**: Cada app importa esse CSS com `@import "@monorepo/ui/style.css"`.
+- **Varredura**: A diretiva `@source` no CSS dos apps faz o Tailwind analisar os componentes Vue compartilhados para gerar as classes:
   ```css
   @source "../../../../packages/ui/src/**/*.vue";
   ```
